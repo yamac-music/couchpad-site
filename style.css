@@ -1,0 +1,327 @@
+/*
+ * 公開ページ共通のスタイル。DADS（dads/ フォルダ）のトークンとページの骨組みの上に、
+ * アプリのページに要る部分だけを足す。公式のクラスと区別するため x- で始める。
+ */
+
+/* キーカラー。アプリごとに色相だけ差し替える（Yubisaki はアプリのアクセントに近いシアン） */
+:root {
+  color-scheme: light;
+  --color-key-50: var(--color-primitive-cyan-50);
+  --color-key-100: var(--color-primitive-cyan-100);
+  --color-key-200: var(--color-primitive-cyan-200);
+  --color-key-300: var(--color-primitive-cyan-300);
+  --color-key-400: var(--color-primitive-cyan-400);
+  --color-key-500: var(--color-primitive-cyan-500);
+  --color-key-600: var(--color-primitive-cyan-600);
+  --color-key-700: var(--color-primitive-cyan-700);
+  --color-key-800: var(--color-primitive-cyan-800);
+  --color-key-900: var(--color-primitive-cyan-900);
+  --color-key-1000: var(--color-primitive-cyan-1000);
+  --color-key-1100: var(--color-primitive-cyan-1100);
+  --color-key-1200: var(--color-primitive-cyan-1200);
+}
+
+main {
+  display: block;
+}
+
+/* ヘッダー：アイコンとアプリ名、右にページの切り替え */
+.x-header__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+}
+
+.x-header__icon {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-neutral-solid-gray-200);
+  border-radius: 0.5rem;
+}
+
+/* 冒頭 */
+.x-hero {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.x-hero__icon {
+  width: 6rem;
+  height: 6rem;
+  border: 1px solid var(--color-neutral-solid-gray-200);
+  border-radius: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .x-hero {
+    grid-template-columns: max-content 1fr;
+    gap: 2.5rem;
+  }
+
+  .x-hero__icon {
+    width: 8rem;
+    height: 8rem;
+    border-radius: 1.75rem;
+  }
+}
+
+/* 特長のパネル */
+.x-features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 項目と説明の組：線で区切った 2 列 */
+.x-facts {
+  margin: 0;
+  border-top: 1px solid var(--color-neutral-solid-gray-420);
+}
+
+.x-facts > div {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--color-neutral-solid-gray-420);
+}
+
+.x-facts dt {
+  color: var(--color-neutral-solid-gray-900);
+  font-weight: 700;
+}
+
+.x-facts dd {
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .x-facts > div {
+    grid-template-columns: 10rem 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* よくある質問：質問ごとに線で区切る */
+.x-faq {
+  border-top: 1px solid var(--color-neutral-solid-gray-420);
+}
+
+.x-faq > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--color-neutral-solid-gray-420);
+}
+
+.x-faq h3 {
+  margin: 0;
+  color: var(--color-neutral-solid-gray-900);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* 見出しの余白をそろえる */
+.dads-heading__heading {
+  margin: 0;
+}
+
+/* 箇条書きの上下の余白を x-stack に任せる */
+.x-stack > .dads-list,
+.x-stack > ul {
+  margin: 0;
+}
+
+/* ページの要点。キーカラーの薄い地に置く */
+.x-summary {
+  border-left: 0.5rem solid var(--color-key-900);
+  border-radius: 0.5rem;
+  background-color: var(--color-key-50);
+  padding: 1.5rem;
+  color: var(--color-neutral-solid-gray-900);
+  font-weight: 700;
+}
+
+/* 連絡先のメールアドレス */
+.x-mail {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* 768px 未満は 1 列。12 列のままだと溝の合計が画面幅を超える */
+@media (max-width: 47.99rem) {
+  .x-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+/* 冒頭の見出しは <wbr> の位置だけで折り返し、言葉の途中で切らない */
+.x-hero__title {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* ページの見出しは、スマホでは 32px に下げて「ー」だけが次の行に落ちないようにする */
+@media (max-width: 47.99rem) {
+  .dads-heading[data-size="36"] {
+    font-size: 2rem;
+    line-height: 1.5;
+  }
+}
+
+/* メールアドレスは途中で折り返さない */
+.x-mail a {
+  white-space: nowrap;
+}
+
+/* ---------- Yubisaki の紹介ページ ---------- */
+
+/* 冒頭の見出しの上の一行 */
+.x-eyebrow {
+  color: var(--color-neutral-solid-gray-700);
+  font-weight: 700;
+}
+
+/* App Store へのボタン。小さい行と大きい行の 2 段 */
+.x-store {
+  flex-direction: column;
+  gap: 0;
+  height: auto;
+  padding-block: 0.5rem;
+  line-height: 1.4;
+}
+
+.x-store__small {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.x-store__large {
+  font-size: 1.125rem;
+}
+
+/* アプリの画面。スマホでは横にスクロール、広い画面では 5 枚並べる */
+.x-shots {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 60%;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 0 1rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.x-shots li {
+  scroll-snap-align: start;
+}
+
+.x-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-neutral-solid-gray-200);
+  border-radius: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .x-shots {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+/* 使い方の番号。キーカラーで大きく出す */
+.x-steps {
+  counter-reset: step;
+}
+
+.x-steps > li {
+  counter-increment: step;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.x-steps > li::before {
+  content: counter(step);
+  color: var(--color-key-900);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+/* 最後の一言 */
+.x-cta {
+  color: var(--color-neutral-solid-gray-900);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+/* 冒頭の図（PC と iPhone）。アプリと同じ暗い地 */
+.x-figure {
+  margin: 0;
+  border-radius: 1.5rem;
+  background-color: #0e1014;
+  padding: 1.5rem;
+}
+
+.x-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+/* ダウンロードのボタンが並ぶ欄 */
+.x-download {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .x-download {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.x-download .x-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.x-download h3 {
+  margin: 0;
+  color: var(--color-neutral-solid-gray-900);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+/* まだ押せないボタン（公開前の App Store） */
+.x-store[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/* 言語の切り替え */
+.x-lang {
+  font-weight: 700;
+}
+
+/* 手順の中の画面の文字 */
+.x-ui {
+  font-weight: 700;
+  white-space: nowrap;
+}

@@ -1,0 +1,220 @@
+/*
+ * page.css — ページの骨組み（コンテナ・グリッド・余白・ヘッダー・フッター）
+ *
+ * デジタル庁デザインシステム（DADS）の公式 CSS ではない。
+ * DADS のトークンとレイアウト指針（12 カラム、ガターは本文サイズの 2 倍、基準単位 8px、
+ * ブレークポイント 768px）に沿って、このスキル用に書いた補助 CSS。
+ * 最大幅 1120px など公式が数値を定めていない箇所は、このスキルでの既定値。
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-neutral-white);
+  color: var(--color-neutral-solid-gray-800);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.7;
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+p {
+  margin: 0;
+}
+
+/* コンテナ：モバイルは左右 16px、768px 以上は 40px */
+.x-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 70rem; /* 1120px */
+  padding-inline: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .x-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* 読み物の本文幅（12 カラム中 8 カラム相当） */
+.x-prose {
+  max-width: 46rem;
+}
+
+/* 12 カラムグリッド：ガターは本文 16px の 2 倍 */
+.x-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.x-grid > * {
+  grid-column: span 12;
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .x-col-3 { grid-column: span 3; }
+  .x-col-4 { grid-column: span 4; }
+  .x-col-6 { grid-column: span 6; }
+  .x-col-8 { grid-column: span 8; }
+  .x-col-9 { grid-column: span 9; }
+}
+
+/* 縦の余白：8 / 16 / 24 / 40 / 64 の 5 段階 */
+.x-stack {
+  display: flex;
+  flex-direction: column;
+}
+.x-stack[data-gap="8"] { gap: 0.5rem; }
+.x-stack[data-gap="16"] { gap: 1rem; }
+.x-stack[data-gap="24"] { gap: 1.5rem; }
+.x-stack[data-gap="40"] { gap: 2.5rem; }
+.x-stack[data-gap="64"] { gap: 4rem; }
+
+.x-section {
+  padding-block: 2.5rem;
+}
+
+@media (min-width: 48rem) {
+  .x-section {
+    padding-block: 4rem;
+  }
+}
+
+.x-section[data-bg="gray"] {
+  background-color: var(--color-neutral-solid-gray-50);
+}
+
+.x-section[data-bg="key"] {
+  background-color: var(--color-key-50);
+}
+
+/* 横並び（ボタンの組など）。狭いときは折り返す */
+.x-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ヘッダー */
+.x-header {
+  border-bottom: 1px solid var(--color-neutral-solid-gray-420);
+  background-color: var(--color-neutral-white);
+}
+
+.x-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  min-height: 4.5rem;
+  padding-block: 0.75rem;
+}
+
+.x-header__name {
+  color: var(--color-neutral-solid-gray-900);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.x-header__name:visited {
+  color: var(--color-neutral-solid-gray-900);
+}
+
+.x-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.x-header__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* 押せる領域 44px を確保 */
+  color: var(--color-neutral-solid-gray-800);
+  font-weight: 700;
+}
+
+.x-header__nav a[aria-current="page"] {
+  color: var(--color-key-900);
+  text-decoration-thickness: 0.1875rem;
+}
+
+/* ヒーロー（ページ冒頭のメッセージ） */
+.x-hero__title {
+  margin: 0;
+  color: var(--color-neutral-solid-gray-900);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.x-hero__lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 48rem) {
+  .x-hero__title {
+    font-size: 3rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .x-hero__lead {
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+}
+
+/* 枠付きのパネル。影は使わず線で区切る */
+.x-panel {
+  border: 1px solid var(--color-neutral-solid-gray-420);
+  border-radius: 0.75rem;
+  background-color: var(--color-neutral-white);
+  padding: 1.5rem;
+}
+
+/* 補足テキスト（白背景で 4.5:1 を満たす gray-600） */
+.x-note {
+  color: var(--color-neutral-solid-gray-600);
+  font-size: 1rem;
+}
+
+/* フッター。14px は付随情報に限って使える */
+.x-footer {
+  border-top: 1px solid var(--color-neutral-solid-gray-420);
+  background-color: var(--color-neutral-solid-gray-50);
+  padding-block: 2.5rem;
+  font-size: 0.875rem;
+}
+
+.x-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
