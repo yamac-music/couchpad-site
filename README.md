@@ -1,6 +1,6 @@
 # Couchpad（日本語名は検討中）公開ページ
 
-iPhone アプリ「Yubisaki」の紹介・Windows 版のダウンロード・サポート・プライバシーポリシー（GitHub Pages、日本語と英語）。
+iPhone アプリ「Couchpad」の紹介・Windows 版のダウンロード・サポート・プライバシーポリシー（GitHub Pages、日本語と英語）。
 ここが元のファイルで、公開用の公開リポジトリ yamac-music/couchpad-site へはこのフォルダを写す（セキヨミなどと同じ）。
 
 - 公開先: https://yamac-music.github.io/couchpad-site/ （英語は en/）
